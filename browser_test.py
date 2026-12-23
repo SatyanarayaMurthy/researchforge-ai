@@ -28,7 +28,7 @@ try:
         page.locator('details summary').click()
         if os.getenv('SCREENSHOT_PATH'):page.screenshot(path=os.environ['SCREENSHOT_PATH'],full_page=True)
         page.set_viewport_size({'width':390,'height':844})
-        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1'), 'Mobile horizontal overflow'
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1'), page.evaluate("Array.from(document.querySelectorAll('*')).filter(e=>e.getBoundingClientRect().right>window.innerWidth+1 && !e.closest('.table-scroll')).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right]).slice(0,20)")
         assert not errors,errors
         browser.close()
     print('Chromium E2E: dashboard, invalid input, upload, exports, reset, mobile passed')
