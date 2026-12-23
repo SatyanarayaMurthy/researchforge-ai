@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI workspace</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><span class="mark" aria-hidden="true">A</span><div><strong id="brand">AI Workspace</strong><small>Experiment workspace</small></div></div>
+<nav aria-label="Workspace"><a href="#overview" class="active">Overview</a><a href="#configuration">Configure experiment</a><a href="#results">Results &amp; evidence</a><a href="#trace">Agent execution</a></nav>
+<div class="foot"><span class="dot"></span> Local CPU workspace<br><small>No API key required</small></div>
+</aside>
+<main id="overview">
+<header><div><p class="eyebrow" id="category"></p><h1 id="title">Workspace</h1><p id="subtitle"></p></div><button id="reset" class="secondary">Reset demo</button></header>
+<div class="notice" id="notice" role="status">Loading the reproducible demonstration…</div>
+<section id="configuration" class="panel setup">
+<div class="panel-head"><div><h2>Experiment configuration</h2><p id="instructions"></p></div><label class="upload">Upload JSON<input id="upload" type="file" accept=".json,application/json"></label></div>
+<div class="controls" id="controls"></div>
+<details class="editor"><summary>Inspect or edit complete JSON input</summary><label for="input">Experiment JSON</label><textarea id="input" rows="9" spellcheck="false"></textarea><button id="apply" class="secondary">Apply JSON edits</button><span id="inputCount"></span></details>
+<div class="actions"><button id="run">Run investigation</button><button id="downloadInput" class="secondary">Download input</button></div>
+</section>
+<section id="results" aria-live="polite"><div class="section-head"><div><h2>Results &amp; evidence</h2><p id="summary">Run an experiment to populate the results.</p></div><div class="result-actions"><span id="status" class="status">Not run</span><button id="download" class="secondary" disabled>Export result</button></div></div>
+<div id="metrics" class="metrics"></div>
+<div class="panel chart-panel"><h3 id="chartTitle">Result chart</h3><div id="chart" class="chart" aria-label="Result visualization"></div></div>
+<div id="tables" class="tables"></div></section>
+<section id="trace" class="panel"><h2>Agent execution log</h2><p>Tool decisions, observations and stopping conditions.</p><ol id="traceList" class="trace"></ol></section>
+<section class="panel limitations"><h2>Scope and limitations</h2><ul id="limits"></ul></section>
+<footer>Reproducible educational research prototype · Local computation only</footer>
+</main></div></body></html>

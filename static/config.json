@@ -1,0 +1,44 @@
+{
+  "title": "ResearchForge AI",
+  "heading": "Run smarter ML experiments.",
+  "category": "CPU experiment intelligence",
+  "subtitle": "Compare tabular models, adapt search under a candidate budget and verify the chosen model on an isolated holdout.",
+  "instructions": "Choose task and experiment budget. Supply identical-schema JSON records and target field. The default data demonstrate classification.",
+  "action": "Run model experiments",
+  "accent": "#704ab6",
+  "side": "#30234d",
+  "tint": "#f0eafd",
+  "mark": "R",
+  "controls": [
+    {
+      "key": "task",
+      "label": "Learning task",
+      "options": [
+        "classification",
+        "regression"
+      ]
+    },
+    {
+      "key": "budget",
+      "label": "Candidate budget",
+      "min": 3,
+      "max": 9,
+      "step": 1
+    },
+    {
+      "key": "folds",
+      "label": "Cross-validation folds",
+      "min": 2,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "key": "seed",
+      "label": "Random seed",
+      "min": 0,
+      "max": 2147483647,
+      "step": 1
+    }
+  ],
+  "slug": "researchforge-ai"
+}
