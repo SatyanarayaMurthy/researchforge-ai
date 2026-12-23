@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split,StratifiedKFold,KFold,cross
 from sklearn.dummy import DummyClassifier,DummyRegressor
 from sklearn.linear_model import LogisticRegression,Ridge
 from sklearn.ensemble import RandomForestClassifier,RandomForestRegressor,ExtraTreesClassifier,ExtraTreesRegressor
-from sklearn.metrics import balanced_accuracy_score,f1_score,mean_absolute_error,r2_score
+from sklearn.metrics import balanced_accuracy_score,f1_score,mean_absolute_error,r2_score,confusion_matrix
 TITLE='ResearchForge AI'
 def demo():
     # Non-medical, reproducible synthetic tabular classification.
@@ -39,7 +39,7 @@ def validate(c):
         if not 2<=len(counts)<=12 or counts.min()<max(12,2*folds+4):raise ValueError('Classification requires 2–12 classes and enough records per class')
     else:
         y=pd.to_numeric(y,errors='coerce')
-        if y.isna().any() or y.nunique()<3:raise ValueError('Regression target must be numeric and variable')
+        if y.isna().any() or not np.isfinite(y.to_numpy()).all() or y.abs().max()>1e12 or y.nunique()<3:raise ValueError('Regression target must be numeric and variable')
     numeric=[];categorical=[];rejected=[]
     for col in x:
         if x[col].isna().all():rejected.append(col);continue
@@ -88,8 +88,10 @@ def run(c):
     if classification:
         hold={'Balanced accuracy':round(float(balanced_accuracy_score(yte,pred)),5),'Macro F1':round(float(f1_score(yte,pred,average='macro',zero_division=0)),5),'Dummy balanced accuracy':round(float(balanced_accuracy_score(yte,b)),5)}
         okay=hold['Balanced accuracy']>=hold['Dummy balanced accuracy']
+        labels=sorted(yte.unique());matrix=confusion_matrix(yte,pred,labels=labels);diagnostics=[{'actual':a,'predicted':b,'count':int(matrix[i,j])} for i,a in enumerate(labels) for j,b in enumerate(labels)]
     else:
         hold={'MAE':round(float(mean_absolute_error(yte,pred)),5),'R²':round(float(r2_score(yte,pred)),5),'Dummy MAE':round(float(mean_absolute_error(yte,b)),5)}
         okay=hold['MAE']<=hold['Dummy MAE']
+        residual=yte.to_numpy()-pred;diagnostics=[{'metric':'Mean residual','value':round(float(residual.mean()),5)},{'metric':'Median absolute error','value':round(float(np.median(abs(residual))),5)},{'metric':'90th percentile absolute error','value':round(float(np.quantile(abs(residual),.9)),5)}]
     trace.append({'tool':'locked_holdout','reason':'Fit selected candidate on training partition and evaluate only once against dummy','status':'complete'})
-    return {'status':'Validated' if okay else 'Needs review','metrics':{'Selected model':selected,'Distinct records':len(x),'Experiments':len(results),**hold},'summary':f'{selected} selected by cross-validation score penalized by 0.1 × fold variability. Holdout remains separate from search; {"beats or equals" if okay else "does not beat"} dummy baseline.','trace':trace,'tables':{'Experiment leaderboard':sorted(results,key=lambda r:-r['cv_score']),'Data audit':[{'check':'Exact duplicate records removed','value':duplicate_count},{'check':'Excluded features','value':', '.join(rejected) or 'None'},{'check':'Train records','value':len(xtr)},{'check':'Locked holdout records','value':len(xte)},{'check':'Scoring','value':scoring}],'Holdout examples':[{'actual':str(a),'predicted':str(p)} for a,p in zip(yte.iloc[:12],pred[:12])]},'chart':{'title':'Cross-validation score (higher is better; regression uses negative MAE)','labels':[r['model'] for r in results],'values':[r['cv_score'] for r in results]},'limitations':['Synthetic default dataset; uploaded datasets require domain validation.','Random IID split; unsuitable for time-series or grouped samples without group-aware design.','Exact-target and duplicate heuristics are not complete leakage detection.','No external test data or deployment claim. No GPU or live LLM required.']}
+    return {'status':'Validated' if okay else 'Needs review','metrics':{'Selected model':selected,'Distinct records':len(x),'Experiments':len(results),**hold},'summary':f'{selected} selected by cross-validation score penalized by 0.1 × fold variability. Holdout remains separate from search; {"beats or equals" if okay else "does not beat"} dummy baseline.','trace':trace,'tables':{'Experiment leaderboard':sorted(results,key=lambda r:-r['cv_score']),'Data audit':[{'check':'Exact duplicate records removed','value':duplicate_count},{'check':'Excluded features','value':', '.join(rejected) or 'None'},{'check':'Train records','value':len(xtr)},{'check':'Locked holdout records','value':len(xte)},{'check':'Scoring','value':scoring}],'Holdout diagnostics':diagnostics,'Holdout examples':[{'actual':str(a),'predicted':str(p)} for a,p in zip(yte.iloc[:12],pred[:12])]},'chart':{'title':'Cross-validation score (higher is better; regression uses negative MAE)','labels':[r['model'] for r in results],'values':[r['cv_score'] for r in results]},'limitations':['Synthetic default dataset; uploaded datasets require domain validation.','Random IID split; unsuitable for time-series or grouped samples without group-aware design.','Exact-target and duplicate heuristics are not complete leakage detection.','No external test data or deployment claim. No GPU or live LLM required.']}

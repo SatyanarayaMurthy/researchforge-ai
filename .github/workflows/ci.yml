@@ -18,5 +18,6 @@ jobs:
       - run: python -m unittest discover -v
       - run: python app.py --write-demo sample.json --output result.json
       - run: python app.py --input sample.json --output replay.json
+      - run: python benchmark.py --output benchmark-results.json
       - run: python -m playwright install --with-deps chromium
       - run: python browser_test.py

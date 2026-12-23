@@ -73,3 +73,14 @@ python browser_test.py
 ```
 
 The browser test checks rendering, exports, invalid data, upload, rerun, reset and mobile width. For system Chromium, optionally set CHROMIUM_PATH to its actual executable. CI installs Chromium independently.
+
+## Research evaluation and related work
+
+Run the reproducible CPU benchmark separately from the interactive demo:
+```bash
+python benchmark.py --output benchmark-results.json
+```
+The benchmark compares the method against explicit baselines and retains unsuccessful outcomes. The generated report is an experiment artifact, not a scientific publication or proof of novelty. See `benchmark.py` for seeds, protocol and caveats.
+
+Relevant prior work: Scikit-learn, Nested versus non-nested cross-validation, https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html; toy datasets https://scikit-learn.org/stable/datasets/toy_dataset.html. This prototype differs in implementation scope; it does not reproduce or claim to outperform that paper's results.
+See the measured example output in [reports/benchmark-results.json](reports/benchmark-results.json).

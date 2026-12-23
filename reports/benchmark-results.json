@@ -1,0 +1,78 @@
+{
+  "datasets": "bundled scikit-learn toy benchmarks; no external download",
+  "runs": [
+    {
+      "dataset": "UCI Wine",
+      "task": "classification",
+      "seed": 19,
+      "status": "Validated",
+      "Selected model": "Extra trees depth 8",
+      "Distinct records": 178,
+      "Experiments": 5,
+      "Balanced accuracy": 0.98148,
+      "Macro F1": 0.97714,
+      "Dummy balanced accuracy": 0.33333
+    },
+    {
+      "dataset": "UCI Wine",
+      "task": "classification",
+      "seed": 42,
+      "status": "Validated",
+      "Selected model": "Random forest depth 6",
+      "Distinct records": 178,
+      "Experiments": 5,
+      "Balanced accuracy": 0.98148,
+      "Macro F1": 0.97714,
+      "Dummy balanced accuracy": 0.33333
+    },
+    {
+      "dataset": "UCI Wine",
+      "task": "classification",
+      "seed": 71,
+      "status": "Validated",
+      "Selected model": "Random forest depth 6",
+      "Distinct records": 178,
+      "Experiments": 5,
+      "Balanced accuracy": 0.98148,
+      "Macro F1": 0.97972,
+      "Dummy balanced accuracy": 0.33333
+    },
+    {
+      "dataset": "Diabetes regression benchmark",
+      "task": "regression",
+      "seed": 19,
+      "status": "Validated",
+      "Selected model": "Ridge alpha 1",
+      "Distinct records": 442,
+      "Experiments": 5,
+      "MAE": 45.12204,
+      "R\u00b2": 0.47055,
+      "Dummy MAE": 66.74775
+    },
+    {
+      "dataset": "Diabetes regression benchmark",
+      "task": "regression",
+      "seed": 42,
+      "status": "Validated",
+      "Selected model": "Ridge alpha 0.1",
+      "Distinct records": 442,
+      "Experiments": 5,
+      "MAE": 41.54336,
+      "R\u00b2": 0.48505,
+      "Dummy MAE": 63.95495
+    },
+    {
+      "dataset": "Diabetes regression benchmark",
+      "task": "regression",
+      "seed": 71,
+      "status": "Validated",
+      "Selected model": "Ridge alpha 1",
+      "Distinct records": 442,
+      "Experiments": 5,
+      "MAE": 42.69641,
+      "R\u00b2": 0.48189,
+      "Dummy MAE": 59.33333
+    }
+  ],
+  "limitations": "Not clinical decision support; small benchmark datasets and overlapping repeated holdouts; no significance claims."
+}

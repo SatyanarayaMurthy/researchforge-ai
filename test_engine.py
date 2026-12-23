@@ -13,3 +13,12 @@ class DomainTests(unittest.TestCase):
  def test_invalid(self):
   for change in [{'records':[]},{'budget':0},{'target':'missing'},{'folds':8},{'task':'bad'}]:
    with self.assertRaises(ValueError):run(dict(demo(),**change))
+
+ def test_invalid_regression_infinity(self):
+  c=demo();c['task']='regression'
+  for i,r in enumerate(c['records']):r['target']=str(i)
+  c['records'][1]['target']='inf'
+  with self.assertRaises(ValueError):run(c)
+ def test_confusion_reconciles(self):
+  c=demo();c['budget']=3;r=run(c)
+  self.assertEqual(sum(x['count'] for x in r['tables']['Holdout diagnostics']),r['tables']['Data audit'][3]['value'])
